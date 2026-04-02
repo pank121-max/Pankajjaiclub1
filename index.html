@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAI WIN Official</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:#050b14;
+color:#00eaff;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+padding:20px;
+max-width:400px;
+margin:auto;
+}
+
+/* Active Bar */
+.active-bar{
+color:#00eaff;
+font-size:14px;
+margin-bottom:20px;
+animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+0%,100%{opacity:1;}
+50%{opacity:0.5;}
+}
+
+/* Logo */
+.logo{
+width:150px;
+height:150px;
+border-radius:50%;
+border:3px solid #00b4ff;
+margin:20px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+font-weight:bold;
+background:#0a1a2f;
+box-shadow:0 0 30px rgba(0,180,255,0.7);
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 10px #00b4ff;}
+to{box-shadow:0 0 40px #00eaff;}
+}
+
+/* Titles */
+.title{
+font-size:26px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.highlight{
+color:#66f2ff;
+}
+
+/* Progress */
+.progress{
+height:10px;
+background:#0a1a2f;
+border-radius:10px;
+margin:20px 0;
+overflow:hidden;
+}
+
+.progress span{
+display:block;
+height:100%;
+width:80%;
+background:linear-gradient(to right,#00b4ff,#00eaff);
+animation:load 3s infinite;
+}
+
+@keyframes load{
+0%{width:30%;}
+100%{width:90%;}
+}
+
+/* Button */
+.btn{
+display:block;
+padding:18px;
+margin:25px 0;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+text-decoration:none;
+color:#fff;
+background:linear-gradient(45deg,#0096ff,#00eaff);
+box-shadow:0 0 20px rgba(0,180,255,0.8);
+animation:pulse 1.5s infinite;
+transition:0.3s;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.07);}
+100%{transform:scale(1);}
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* Timer */
+.timer{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+background:#0a1a2f;
+padding:15px;
+border-radius:15px;
+}
+
+.timer div{
+flex:1;
+}
+
+.timer span{
+font-size:22px;
+font-weight:bold;
+color:#00eaff;
+}
+
+/* Footer */
+.footer{
+margin-top:20px;
+font-size:12px;
+color:#777;
+}
+
+/* Popup */
+.popup{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#0a1a2f;
+color:#00eaff;
+padding:10px 15px;
+border-radius:10px;
+font-size:13px;
+display:none;
+box-shadow:0 0 10px rgba(0,180,255,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="active-bar">🔵 <span id="members">954</span> MEMBERS ACTIVE</div>
+
+<div class="logo">JAI WIN</div>
+
+<div class="title">RECOVER ALL LOSSES</div>
+<div class="title highlight">101% ACCURATE SIGNALS 🔥</div>
+
+<div class="progress"><span></span></div>
+
+<a href="https://t.me/+WAkfj394fZdlM2Zl" class="btn" target="_blank">
+🚀 JOIN JAI WIN NOW
+</a>
+
+<div class="timer">
+<div><span id="d">00</span><br>Days</div>
+<div><span id="h">09</span><br>Hrs</div>
+<div><span id="m">35</span><br>Min</div>
+<div><span id="s">03</span><br>Sec</div>
+</div>
+
+<div class="footer">© 2026 JAI WIN</div>
+
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+
+/* Live Counter Increase */
+setInterval(()=>{
+let el = document.getElementById("members");
+let val = parseInt(el.innerText);
+el.innerText = val + Math.floor(Math.random()*3);
+},3000);
+
+/* Fake Join Popup */
+const names = ["Rahul","Aman","Vikas","Rohit","Suresh","Neha","Pooja"];
+setInterval(()=>{
+let popup = document.getElementById("popup");
+let name = names[Math.floor(Math.random()*names.length)];
+let amount = Math.floor(Math.random()*900+100);
+
+popup.innerText = name+" joined & earned ₹"+amount;
+popup.style.display="block";
+
+setTimeout(()=>{popup.style.display="none";},3000);
+
+},4000);
+
+/* Countdown */
+let sec = 60;
+setInterval(()=>{
+sec--;
+let d = Math.floor(sec/86400);
+let h = Math.floor((sec%86400)/3600);
+let m = Math.floor((sec%3600)/60);
+let s = sec%60;
+
+document.getElementById("d").innerText=d;
+document.getElementById("h").innerText=h;
+document.getElementById("m").innerText=m;
+document.getElementById("s").innerText=s;
+
+},1000);
+
+</script>
+
+</body>
+</html>
